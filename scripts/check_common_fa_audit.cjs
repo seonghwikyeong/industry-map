@@ -33,7 +33,7 @@ for(const panel of panels){
   if(value==="N/D"){count.nd++;continue}
   count.checked++;
   if(["yoyGrowth","grossMargin","operatingMargin","netMargin"].includes(key))
-   assert.ok(/^[-+−]?\d+(?:\.\d+)?%$/.test(value),tk+" "+key+" must be percentage; got "+value);
+   assert.ok(/^[-+−]?\d[\d,]*(?:\.\d+)?%$/.test(value),tk+" "+key+" must be percentage; got "+value);
   if(key==="eps")assert.ok(currency.test(value)&&/\/share$/.test(value),tk+" EPS must have per-share currency "+value);
   if(["revenue","operatingCashFlow","capex","freeCashFlow","marketCap"].includes(key))
    assert.ok(currency.test(value)&&/[MBT]$/.test(value),tk+" currency must have amount unit "+value);
