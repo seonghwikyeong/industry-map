@@ -19,6 +19,9 @@ on:
       - 'scripts/check_money_flow.cjs'
       - 'company.html'
       - 'index.html'
+      - 'next-guidance-ui.js'
+      - 'next-guidance-20261209.json'
+      - 'scripts/check_next_guidance_ui.cjs'
 
 permissions:
   contents: read
@@ -39,9 +42,12 @@ jobs:
           node --check timeseries-ui.js
           node --check money-flow-ui.js
           node --check research-signals-ui.js
+          node --check next-guidance-ui.js
       - name: Test click-to-chart interactions for 47 companies
         run: node scripts/check_timeseries_ui.cjs
       - name: Verify money flow matches all 47 companies and scenarios
         run: node scripts/check_money_flow.cjs
       - name: Verify quantitative press and call research panels for 47 firms
         run: node scripts/check_research_signals.cjs
+      - name: Verify next-period official guidance across 47 companies
+        run: node scripts/check_next_guidance_ui.cjs
