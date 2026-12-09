@@ -79,7 +79,7 @@ body{font-size:16px}
 </div>
 </div>
 </main>
-<script src="./segment-data.js?v=20261209"></script><script src="./product-taxonomy.js?v=20261209"></script><script src="./financial-drilldowns.js?v=20261209"></script><script src="./earnings-periods.js?v=20261209"></script><script src="./earnings-audit-ui.js?v=20261209"></script><script src="./timeseries-ui.js?v=20261209"></script><script src="./news-ui.js?v=20261209"></script><script src="./money-flow-ui.js?v=20261209"></script><script src="./research-signals-ui.js?v=20261209"></script><script src="./freshness-audit-ui.js?v=20261209"></script>
+<script src="./segment-data.js?v=20261209"></script><script src="./product-taxonomy.js?v=20261209"></script><script src="./financial-drilldowns.js?v=20261209"></script><script src="./earnings-periods.js?v=20261209"></script><script src="./earnings-audit-ui.js?v=20261209"></script><script src="./timeseries-ui.js?v=20261209"></script><script src="./news-ui.js?v=20261209"></script><script src="./money-flow-ui.js?v=20261209"></script><script src="./research-signals-ui.js?v=20261209"></script><script src="./freshness-audit-ui.js?v=20261209"></script><script src="./next-guidance-ui.js?v=69"></script>
 <script>
 (async function(){
   const params=new URLSearchParams(location.search);
@@ -134,6 +134,7 @@ body{font-size:16px}
     if(typeof window.initIndustryMoneyFlow==='function')window.initIndustryMoneyFlow(original);
     if(typeof window.initResearchSignals==='function')window.initResearchSignals(original);
     if(typeof window.initIndustryFreshnessAudit==='function')window.initIndustryFreshnessAudit(original);
+    if(typeof window.initNextQuarterGuidance==='function')window.initNextQuarterGuidance(original);
     dataState.textContent=(doc.querySelector('title')?.textContent||'AI Industry Map V6.8')+' · '+entries.length+'개 기업';
     toc.replaceChildren();
     const originalLink=document.createElement('a');
