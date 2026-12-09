@@ -20,6 +20,7 @@ on:
       - 'company.html'
       - 'index.html'
       - 'scripts/check_common_fa_audit.cjs'
+      - 'scripts/check_avgo_revenue.cjs'
       - 'common-fa-audited-20261209.json'
       - 'latest-financials-20261209.json'
       - 'next-guidance-ui.js'
@@ -50,6 +51,7 @@ jobs:
           node --check research-signals-ui.js
           node --check next-guidance-ui.js
           node --check consensus-comparison-ui.js
+          node --check financial-drilldowns.js
       - name: Test click-to-chart interactions for 47 companies
         run: node scripts/check_timeseries_ui.cjs
       - name: Verify money flow matches all 47 companies and scenarios
@@ -60,5 +62,7 @@ jobs:
         run: node scripts/check_next_guidance_ui.cjs
       - name: Verify consensus prioritized with guidance-side-by-side across 47 companies
         run: node scripts/check_consensus_ui.cjs
+      - name: Verify AVGO multi-axis 10-Q revenue and 47-company drilldown renderer
+        run: node scripts/check_avgo_revenue.cjs
       - name: Audit Common FA valuation/financial unit separation for 47 companies
         run: node scripts/check_common_fa_audit.cjs
