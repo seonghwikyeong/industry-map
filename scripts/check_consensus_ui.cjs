@@ -44,7 +44,7 @@ async function main(){
  assert.ok(get("GOOGL").textContent.includes("N/D"),"consensus missing explicitly");
  assert.ok(get("CRWV").textContent.includes("N/D"),"no quarterly guidance when FY only");
  assert.ok(get("MU").textContent.includes("$38.19"),"EPS consensus with source");
- assert.ok(get("MU").textContent.includes("EPS는 기관별"),"EPS gap not invented");
+ assert.ok(get("MU").textContent.includes("EPS 컨센서스는 기관별"),"EPS gap not invented");
  const srcPanel=panels[0].cloneNode(true);srcPanel.querySelector(".c70-panel")?.remove();
  const div=w.document.createElement("div");div.append(srcPanel);w.document.body.append(div);
  w.initConsensusComparison(div);
