@@ -12,13 +12,13 @@ async function main(){
  const extension=JSON.parse(fs.readFileSync(path.join(repo,"timeseries-v58.json"),"utf8"));
  const secFiveYear=JSON.parse(fs.readFileSync(path.join(repo,"timeseries-sec5y.json"),"utf8"));
  const bootstrap=JSON.parse(fs.readFileSync(path.join(repo,"timeseries-bootstrap5y.json"),"utf8"));
- const irUpdates=JSON.parse(fs.readFileSync(path.join(repo,"latest-financials-20261118.json"),"utf8"));
+ const irUpdates=JSON.parse(fs.readFileSync(path.join(repo,"latest-financials-20261209.json"),"utf8"));
  const taiwan5y=JSON.parse(fs.readFileSync(path.join(repo,"timeseries-twse5y.json"),"utf8"));
  const js=fs.readFileSync(path.join(repo,"timeseries-ui.js"),"utf8");
  const period=fs.readFileSync(path.join(repo,"earnings-periods.js"),"utf8");
  const dom=new JSDOM(html,{url:"https://seonghwikyeong.github.io/industry-map/",runScripts:"outside-only",pretendToBeVisual:true});
  const w=dom.window;
- w.fetch=async url=>({ok:true,status:200,json:async()=>String(url).includes("timeseries-twse5y.json")?taiwan5y:String(url).includes("latest-financials-20261118.json")?irUpdates:String(url).includes("timeseries-sec5y.json")?secFiveYear:String(url).includes("timeseries-bootstrap5y.json")?bootstrap:String(url).includes("timeseries-v58.json")?extension:String(url).includes("timeseries-v56.json")?supplement:String(url).includes("timeseries.json")?history:{symbol:"MSFT",currency:"USD",rows:[]}});
+ w.fetch=async url=>({ok:true,status:200,json:async()=>String(url).includes("timeseries-twse5y.json")?taiwan5y:String(url).includes("latest-financials-20261209.json")?irUpdates:String(url).includes("timeseries-sec5y.json")?secFiveYear:String(url).includes("timeseries-bootstrap5y.json")?bootstrap:String(url).includes("timeseries-v58.json")?extension:String(url).includes("timeseries-v56.json")?supplement:String(url).includes("timeseries.json")?history:{symbol:"MSFT",currency:"USD",rows:[]}});
  w.eval(period);
  w.eval(js);
  await new Promise(resolve=>setTimeout(resolve,950));
