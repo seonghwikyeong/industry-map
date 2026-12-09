@@ -38,7 +38,7 @@ async function main(){
   assert.ok(node.querySelector("a[href^='https://']"),k+" source");
   assert.ok(node.textContent.includes("실적 아님"),k+" forward/actual distinction");
  }
- assert.ok(get("MSFT").textContent.includes("공시 부문합계 계산값"),"calculated segment sum marked");
+ assert.ok(get("MSFT").textContent.includes("연결매출"),"Microsoft total-company revenue guidance displayed");
  assert.ok(get("CRWV").textContent.includes("연간 가이던스"),"annual guidance separate");
  assert.ok(get("GOOGL").textContent.includes("분기매출")||get("GOOGL").textContent.includes("분기 매출"),"no unsupported quarterly value");
  assert.ok(get("INFN").textContent.includes("해당 없음"),"delisted guidance exempt");
