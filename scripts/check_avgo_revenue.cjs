@@ -44,11 +44,13 @@ async function main(){
  assert.ok(avgo,"AVGO exists");
  const board=avgo.querySelector(".avgo-sales-board");
  assert.ok(board,"AVGO report board must be always visible, not hidden in accordion");
- assert.ok(board.textContent.includes("$29.59B"),"Consolidated total visibly displayed");
+ assert.ok(board.textContent.includes("$29.591B"),"Consolidated total visibly displayed");
  for(const s of ["Semiconductor Solutions","Infrastructure Software","AI Semiconductors","Custom XPU","AI Networking","Non-AI Semiconductor","Products","Subscriptions & Services","Americas","Asia Pacific","Europe / Middle East / Africa","선불 소프트웨어 라이선스"]){
   assert.ok(board.textContent.includes(s),"Missing sales source category: "+s);
  }
  assert.ok(board.textContent.includes("Derived"),"Share-based XPU estimate labeled derived");
+ assert.ok(board.textContent.includes("$20.839B")&&board.textContent.includes("$8.752B"),"exact SEC 10-Q business unit amounts shown");
+ assert.ok(board.textContent.includes("$12.191B")&&board.textContent.includes("$4.509B"),"rounded management ratio dollar equivalent shown");
  assert.ok(board.textContent.includes("이중계산"),"axes explicitly non-additive");
  assert.ok(board.querySelector('[data-ts-key="aiSemiconductorRevenue"]'),"AI chart control");
  assert.ok(board.querySelector('[data-ts-key="xpuImpliedRevenue"]'),"XPU inferred chart control");
