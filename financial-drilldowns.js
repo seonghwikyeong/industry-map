@@ -5,6 +5,7 @@
 const D=Object.assign({"MSFT":{"p":"FY27 Q1","url":"https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast","r":[92279,[["Agents and Infra",76795],["Devices and Consumer",15484]]],"o":[45915,[["Agents and Infra",40558],["Devices and Consumer",5357]]],"note":"FY27 사업부 개편 기준. Azure는 Agents and Infra에 포함되므로 중복 합산하지 않습니다."},"AMZN":{"p":"2026 Q3","url":"https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/","r":[201944,[["North America",112852],["International",43108],["AWS",45984]]],"o":[28076,[["North America",8723],["International",1580],["AWS",17773]]],"note":"금액 단위 USD million. 연결 실적과 합계가 일치합니다."},"GOOGL":{"p":"2026 Q3","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm","r":[127577,[["Google Services",96302],["Google Cloud",30709],["Other Bets",372],["Hedging adjustment",194]]],"o":[40576,[["Google Services",39157],["Google Cloud",11121],["Other Bets",-2047],["Alphabet-level activities",-7655]]],"note":"Google Services에는 Search·YouTube·구독 포함. 연결 영업이익에 본사 활동 비용 반영."},"META":{"p":"2026 Q3","url":"https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/","r":[64601,[["Family of Apps",64158],["Reality Labs",443]]],"o":[12988,[["Family of Apps",17117],["Reality Labs",-4129]]],"note":"FoA에는 광고 매출 $63,061M 포함. Q3 법적 합의 비용 $9.89B가 영업비용에 반영됨."},"AMD":{"p":"2026 Q3","url":"https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings/","r":[13377,[["Data Center",8546],["Client",2949],["Gaming",773],["Embedded",1109]]],"o":[2832,[["Data Center",2882],["Client and Gaming",573],["Embedded",453],["All other",-1076]]],"note":"Client+Gaming은 하나의 보고 부문. Embedded 매출 $1,109M은 공시 매출 총계에서 나머지 부문을 차감해 산출한 Derived 값입니다."},"INTC":{"p":"2026 Q3","url":"https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results","r":[16513,[["CCPG",8097],["DCAI",7318],["Intel Foundry",6697],["All Other",692],["Intersegment eliminations",-6291]],true],"o":[2522,[["CCPG",2285],["DCAI",3039],["Intel Foundry",-1853],["All Other",179],["Corporate unallocated",-1058],["Intersegment eliminations",-70]]],"note":"Intel Foundry는 내부거래를 포함합니다. 부문 매출을 연결매출로 나눈 비중은 이중계산이므로 표시하지 않습니다."}},window.AI_SEGMENTS_EXTRA||{});
 const PRODUCT=window.AI_PRODUCT_TAXONOMY||{};
 const fmt=n=>new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(n);
+const fmtExact=n=>new Intl.NumberFormat("en-US",{maximumFractionDigits:3}).format(n);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function itemUnit(ds){
  const u=ds?.unit||"USD million";
@@ -16,7 +17,7 @@ function money(n,ds,compact){
  const unit=itemUnit(ds),sign=n<0?"−":"";
  if(compact&&unit.suffix==="M"){
   const x=Math.abs(n);
-  return sign+unit.prefix+(x>=1000?fmt(x/1000)+"B":fmt(x)+"M");
+  return sign+unit.prefix+(x>=1000?fmtExact(x/1000)+"B":fmtExact(x)+"M");
  }
  return sign+unit.prefix+fmt(Math.abs(n))+unit.suffix;
 }
