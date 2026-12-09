@@ -79,7 +79,7 @@ body{font-size:16px}
 </div>
 </div>
 </main>
-<script src="./segment-data.js?v=65"></script><script src="./product-taxonomy.js?v=65"></script><script src="./financial-drilldowns.js?v=65"></script><script src="./earnings-periods.js?v=65"></script><script src="./earnings-audit-ui.js?v=60"></script><script src="./timeseries-ui.js?v=65"></script><script src="./news-ui.js?v=60"></script><script src="./money-flow-ui.js?v=63"></script><script src="./research-signals-ui.js?v=65"></script>
+<script src="./segment-data.js?v=20261209"></script><script src="./product-taxonomy.js?v=20261209"></script><script src="./financial-drilldowns.js?v=20261209"></script><script src="./earnings-periods.js?v=20261209"></script><script src="./earnings-audit-ui.js?v=20261209"></script><script src="./timeseries-ui.js?v=20261209"></script><script src="./news-ui.js?v=20261209"></script><script src="./money-flow-ui.js?v=20261209"></script><script src="./research-signals-ui.js?v=20261209"></script><script src="./freshness-audit-ui.js?v=20261209"></script>
 <script>
 (async function(){
   const params=new URLSearchParams(location.search);
@@ -133,7 +133,8 @@ body{font-size:16px}
     if(typeof window.initFinancialTimeSeries==='function')window.initFinancialTimeSeries(original);
     if(typeof window.initIndustryMoneyFlow==='function')window.initIndustryMoneyFlow(original);
     if(typeof window.initResearchSignals==='function')window.initResearchSignals(original);
-    dataState.textContent=(html.includes('V6.5 · NVIDIA Q3, product sales and earnings calls')?'V6.5 · NVIDIA Q3 + 전 기업 뉴스·어닝콜 수치':'index.html 버전 확인 필요')+' · '+entries.length+'개 기업';
+    if(typeof window.initIndustryFreshnessAudit==='function')window.initIndustryFreshnessAudit(original);
+    dataState.textContent=(doc.querySelector('title')?.textContent||'AI Industry Map V6.8')+' · '+entries.length+'개 기업';
     toc.replaceChildren();
     const originalLink=document.createElement('a');
     originalLink.href='#original-analysis';originalLink.textContent='기존 기업분석 전체 보기';toc.append(originalLink);
