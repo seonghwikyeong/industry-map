@@ -19,6 +19,9 @@ on:
       - 'scripts/check_money_flow.cjs'
       - 'company.html'
       - 'index.html'
+      - 'scripts/check_common_fa_audit.cjs'
+      - 'common-fa-audited-20261209.json'
+      - 'latest-financials-20261209.json'
       - 'next-guidance-ui.js'
       - 'next-guidance-20261209.json'
       - 'scripts/check_next_guidance_ui.cjs'
@@ -57,3 +60,5 @@ jobs:
         run: node scripts/check_next_guidance_ui.cjs
       - name: Verify consensus prioritized with guidance-side-by-side across 47 companies
         run: node scripts/check_consensus_ui.cjs
+      - name: Audit Common FA valuation/financial unit separation for 47 companies
+        run: node scripts/check_common_fa_audit.cjs
