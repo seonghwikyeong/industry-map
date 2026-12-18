@@ -10,7 +10,7 @@ var special={
   INFN:[{date:"2025-02-28",type:"상장폐지 · Nokia 인수 완료",title:"독립 상장사 INFN은 현재 없음",detail:"Nokia 합병 종결 2025-02-28, 2025-03-03부터 Nasdaq 거래정지. 산업지도에 Nokia 소속 광통신 사업의 과거 노드로만 보존.",url:"https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2025-96"}],
   AVGO:[{date:"2026-12-09",type:"실적발표 예정",title:"FY26 Q4 실적 발표",detail:"미국시간 12월 9일 장 마감 후. 발표 전 $34.8B는 FY26 Q3에서 제시한 Q4 전망이지 실제 매출 아님.",url:"https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"}],
   ORCL:[{date:"2026-12-14",type:"실적발표 예정",title:"FY27 Q2 실적 발표",detail:"미국시간 12월 14일 장 마감 후 예정. 이번 데이터에 Q2 실제 결과를 넣지 않음.",url:"https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx"}],
-  MU:[{date:"2026-12-17",type:"실적발표 예정",title:"FY27 Q1 실적 발표",detail:"미국시간 12월 17일 예정. 아직 발표되지 않은 Q1 예상을 실적으로 표시하지 않음.",url:"https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx"}],
+  MU:[{date:"2026-12-17",type:"실적발표 완료",title:"FY27 Q1 확정 실적 · FY27 Q2 가이던스",detail:"FY27 Q1 실제 연결매출 $63.613B, GAAP EPS $41.19. FY27 Q2 회사 매출 가이던스 $68.0B ±$1.5B. 이전 Q1 예상치가 아님.",url:"https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"}],
   TSM:[{date:"2026-12-10",type:"월매출 발표 예정",title:"2026년 11월 월매출",detail:"TSMC 공식 IR 일정상 12월 10일 대만시간 예정, 12월 9일 현재 미발표.",url:"https://investor.cld.tsmc.com/english/financial-calendar"}],
   VST:[{date:"2026-12-02",type:"신규 전력 프로젝트 JV",title:"서부 텍사스 $2.3B 전력 프로젝트",detail:"Vistra·Diamondback·Helix 관련 JV 보도. 총 프로젝트 규모가 개별 현금 집행 또는 회사 인식 매출을 뜻하지 않음.",url:"https://www.reuters.com/legal/litigation/vistra-diamondback-form-jv-build-23-billion-texas-power-project-ai-data-center-2026-12-02/"}]
 };
@@ -101,7 +101,7 @@ async function load(){
  if(pending)return pending;
  pending=(async function(){
    const r=await Promise.all([
-    fetch("./latest-financials-20261209.json?v=20261209",{cache:"no-store"}),
+    fetch("./latest-financials-20261209.json?v=20261218fix",{cache:"no-store"}),
     fetch("./news.json?v="+Math.floor(Date.now()/1800000),{cache:"no-store"})]);
    if(!r.every(x=>x.ok))throw Error("audit fetch HTTP error");
    data=await r[0].json();news=await r[1].json();
